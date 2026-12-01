@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\AuctionController;
+use App\Http\Controllers\Admin\CustomerController;
 
 Route::get('/', function () {
   return redirect()->route('login');
@@ -41,6 +42,7 @@ Route::middleware(['auth', 'admin'])
   ->group(function () {
     Route::resource('products', ProductController::class);
     Route::resource('auctions', AuctionController::class);
+    Route::resource('customers', CustomerController::class)->except(['show']);
 });
 
 // Customer routes
